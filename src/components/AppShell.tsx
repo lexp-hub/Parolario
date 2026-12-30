@@ -1,0 +1,233 @@
+import React from 'react';
+import {
+  ArrowLeft,
+  BarChart3,
+  Hash,
+  HelpCircle,
+  Home,
+  Palette,
+  Settings,
+  Shuffle,
+  TrendingUp,
+  Type,
+  Waves,
+} from 'lucide-react';
+import { GameId, PaletteId } from '../types/game';
+import { M3PaletteSwatch } from './M3Shapes';
+import { Modal } from './Modal';
+
+interface AppShellProps {
+  currentGame: GameId;
+  pageTitle: string;
+  palette: PaletteId;
+  onSelectPalette: (p: PaletteId) => void;
+  onNavigate: (game: GameId) => void;
+  onRandomGame: () => void;
+  onOpenHelp: () => void;
+  onOpenStats: () => void;
+  onOpenSettings: () => void;
+  paletteSheetOpen: boolean;
+  onTogglePaletteSheet: (open: boolean) => void;
+  children: React.ReactNode;
+}
+
+export const PALETTE_OPTIONS: {
+  id: PaletteId;
+  label: string;
+  sub: string;
+  top: string;
+  bl: string;
+  br: string;
+}[] = [
+  { id: 'notte', label: 'Cacao Notturno', sub: 'Predefinito · Scuro Pixel', top: '#235027', bl: '#5b4319', br: '#364676' },
+  { id: 'crema', label: 'Sabbia & Salvia', sub: 'Chiaro caldo Pixel', top: '#3b693f', bl: '#bcefb9', br: '#ffe0ae' },
+  { id: 'pesca', label: 'Pesca & Lavanda', sub: 'Morbido fiorito', top: '#93465a', bl: '#ffd9e1', br: '#ecddff' },
+  { id: 'cielo', label: 'Cielo & Miele', sub: 'Fresco arioso', top: '#25618a', bl: '#cae6ff', br: '#ffdf9f' },
+];
+
+const NAV_ITEMS: { id: GameId; label: string; icon: React.ReactNode }[] = [
+  { id: 'home', label: 'Home', icon: <Home size={20} /> },
+  { id: 'ladder', label: 'Scaletta', icon: <TrendingUp size={20} /> },
+  { id: 'snake', label: 'Serpente', icon: <Waves size={20} /> },
+  { id: 'classic', label: 'Classico', icon: <Type size={20} /> },
+  { id: 'word500', label: 'Parola500', icon: <Hash size={20} /> },
+];
+
+export const AppShell: React.FC<AppShellProps> = ({
+  currentGame,
+  pageTitle,
+  palette,
+  onSelectPalette,
+  onNavigate,
+  onRandomGame,
+  onOpenHelp,
+  onOpenStats,
+  onOpenSettings,
+  paletteSheetOpen,
+  onTogglePaletteSheet,
+  children,
+}) => {
+  return (
+    <div className="m3-layout">
+      {/* Desktop Navigation Rail */}
+      <aside className="m3-rail" aria-label="Navigazione principale">
+        <button
+          type="button"
+          className="m3-fab"
+          onClick={onRandomGame}
+          title="Gioco a sorpresa"
+          aria-label="Gioco a sorpresa"
+        >
+          <Shuffle size={22} />
+        </button>
+
+        <nav className="m3-rail-nav">
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`m3-nav-item ${currentGame === item.id ? 'active' : ''}`}
+              onClick={() => onNavigate(item.id)}
+              aria-current={currentGame === item.id ? 'page' : undefined}
+            >
+              <span className="m3-nav-pill">{item.icon}</span>
+              <span>{item.label}</span>
+            </button>
+          ))}
+        </nav>
+
+        <div className="m3-rail-footer">
+          <button
+            type="button"
+            className="m3-icon-btn"
+            onClick={() => onTogglePaletteSheet(true)}
+            title="Sfondo e Stile"
+            aria-label="Sfondo e Stile"
+          >
+            <Palette size={20} />
+          </button>
+          <button
+            type="button"
+            className="m3-icon-btn"
+            onClick={onOpenSettings}
+            title="Impostazioni"
+            aria-label="Impostazioni"
+          >
+            <Settings size={20} />
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content Area */}
+      <div className="m3-content">
+        <header className="m3-topbar">
+          <div className="m3-topbar-left">
+            {currentGame !== 'home' && (
+              <button
+                type="button"
+                className="m3-icon-btn"
+                onClick={() => onNavigate('home')}
+                aria-label="Torna alla Home"
+                title="Home"
+              >
+                <ArrowLeft size={22} />
+              </button>
+            )}
+            <span className="m3-topbar-title">{pageTitle}</span>
+          </div>
+
+          <div className="m3-topbar-right">
+            <button
+              type="button"
+              className="m3-icon-btn tonal"
+              onClick={() => onTogglePaletteSheet(true)}
+              aria-label="Sfondo e Stile"
+              title="Sfondo e Stile"
+            >
+              <Palette size={20} />
+            </button>
+            <button
+              type="button"
+              className="m3-icon-btn"
+              onClick={onOpenHelp}
+              aria-label="Come si gioca"
+              title="Come si gioca"
+            >
+              <HelpCircle size={20} />
+            </button>
+            <button
+              type="button"
+              className="m3-icon-btn"
+              onClick={onOpenStats}
+              aria-label="Statistiche"
+              title="Statistiche"
+            >
+              <BarChart3 size={20} />
+            </button>
+            <button
+              type="button"
+              className="m3-icon-btn"
+              onClick={onOpenSettings}
+              aria-label="Impostazioni"
+              title="Impostazioni"
+            >
+              <Settings size={20} />
+            </button>
+          </div>
+        </header>
+
+        <main className="m3-main">{children}</main>
+      </div>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <nav className="m3-bottom-nav" aria-label="Navigazione inferiore">
+        {NAV_ITEMS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={`m3-nav-item ${currentGame === item.id ? 'active' : ''}`}
+            onClick={() => onNavigate(item.id)}
+            aria-current={currentGame === item.id ? 'page' : undefined}
+          >
+            <span className="m3-nav-pill">{item.icon}</span>
+            <span>{item.label}</span>
+          </button>
+        ))}
+      </nav>
+
+      {/* Android "Wallpaper & Style" Bottom Sheet */}
+      <Modal
+        open={paletteSheetOpen}
+        title="Sfondo e Stile"
+        onClose={() => onTogglePaletteSheet(false)}
+      >
+        <p style={{ marginTop: 0, color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+          Scegli la palette dinamica Material You per tutta l’app.
+        </p>
+        <div className="palette-grid">
+          {PALETTE_OPTIONS.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              className={`palette-option ${palette === p.id ? 'active' : ''}`}
+              onClick={() => {
+                onSelectPalette(p.id);
+              }}
+            >
+              <M3PaletteSwatch
+                top={p.top}
+                bottomLeft={p.bl}
+                bottomRight={p.br}
+                active={palette === p.id}
+              />
+              <div>
+                <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{p.label}</div>
+                <div style={{ fontSize: '0.75rem', opacity: 0.78 }}>{p.sub}</div>
+              </div>
+            </button>
+          ))}
+        </div>
+      </Modal>
+    </div>
+  );
+};
