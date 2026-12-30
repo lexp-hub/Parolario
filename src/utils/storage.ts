@@ -3,7 +3,7 @@ import { AllStats, GameId, GameStatEntry, UserSettings } from '../types/game';
 const SETTINGS_KEY = 'parolario_settings_v3';
 const STATS_KEY = 'parolario_stats_v1';
 
-const VALID_PALETTES = new Set(['nord', 'macchiato', 'frappe', 'crema', 'pesca', 'cielo']);
+const VALID_PALETTES = new Set(['nord', 'macchiato', 'frappe', 'latte', 'pesca', 'cielo']);
 
 export const DEFAULT_SETTINGS: UserSettings = {
   palette: 'nord',

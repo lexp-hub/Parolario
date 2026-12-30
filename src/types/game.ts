@@ -16,7 +16,7 @@ export type ParoleFlavorId =
 
 export type GameId = 'home' | 'ladder' | 'snake' | ParoleFlavorId;
 
-export type PaletteId = 'nord' | 'macchiato' | 'frappe' | 'crema' | 'pesca' | 'cielo';
+export type PaletteId = 'nord' | 'macchiato' | 'frappe' | 'latte' | 'pesca' | 'cielo';
 
 export interface UserSettings {
   palette: PaletteId;

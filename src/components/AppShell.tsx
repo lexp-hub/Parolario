@@ -41,7 +41,7 @@ export const PALETTE_OPTIONS: {
   { id: 'nord', label: 'Nord', sub: 'Predefinito · Blu nordico', top: '#88c0d0', bl: '#2e4b59', br: '#ebcb8b' },
   { id: 'macchiato', label: 'Catppuccin Macchiato', sub: 'Scuro morbido', top: '#8aadf4', bl: '#2f4166', br: '#f5a97f' },
   { id: 'frappe', label: 'Catppuccin Frappé', sub: 'Scuro pastello', top: '#ca9ee6', bl: '#2e4f4b', br: '#81c8be' },
-  { id: 'crema', label: 'Sabbia & Salvia', sub: 'Chiaro caldo Pixel', top: '#3b693f', bl: '#bcefb9', br: '#ffe0ae' },
+  { id: 'latte', label: 'Catppuccin Latte', sub: 'Chiaro pastello', top: '#1e66f5', bl: '#d6e4ff', br: '#fe640b' },
   { id: 'pesca', label: 'Pesca & Lavanda', sub: 'Morbido fiorito', top: '#93465a', bl: '#ffd9e1', br: '#ecddff' },
   { id: 'cielo', label: 'Cielo & Miele', sub: 'Fresco arioso', top: '#25618a', bl: '#cae6ff', br: '#ffdf9f' },
 ];

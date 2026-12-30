@@ -50,7 +50,7 @@ Designed around an authentic **Android Pixel / Material You (Material 3 Expressi
 ## Highlights
 
 - **Category Sidebar + 10-Flavor Strip**: Clean 4-category navigation (**Home**, **Parole**, **Scaletta**, **Serpente**) with a scrollable horizontal chip bar inside **Parole** for instant switching between all 10 Italian variants.
-- **Authentic Material You Dark-First UI**: Launches in **Nord** (`#242933`) with **Google Sans** & **Google Sans Flex**, 6 switchable 3-wedge dynamic palettes (**Nord**, **Catppuccin Macchiato**, **Catppuccin Frappé**, *Sabbia & Salvia*, *Pesca & Lavanda*, *Cielo & Miele*), optional **High Contrast** mode (Orange/Blue), and subtle WebAudio tactile cues.
+- **Authentic Material You Dark-First UI**: Launches in **Nord** (`#242933`) with **Google Sans** & **Google Sans Flex**, 6 switchable 3-wedge dynamic palettes (**Nord**, **Catppuccin Macchiato**, **Catppuccin Frappé**, **Catppuccin Latte**, *Pesca & Lavanda*, *Cielo & Miele*), optional **High Contrast** mode (Orange/Blue), and subtle WebAudio tactile cues.
 - **Massive Verified Italian Database**:
   - **126,199** valid Italian words expanded from `/usr/share/hunspell/it_IT.dic` & `.aff` (**2,103** 4-let, **6,428** 5-let, **15,209** 6-let, **35,503** 7-let, **66,956** 8-let).
   - **18,000** filtered everyday target words (`1,450` 4-let, `4,550` 5-let, `6,000` 6-let, `6,000` 7-let).

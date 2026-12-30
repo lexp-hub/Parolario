@@ -2,7 +2,7 @@
  * Material You (Android M3 Expressive) — Scala Tonale Autentica
  * Tema predefinito: "nord" (Nord Polar Night + Frost + Aurora complementari)
  * Altre palette dark: Catppuccin Macchiato & Catppuccin Frappé
- * Palette chiare: Sabbia & Salvia, Pesca & Lavanda, Cielo & Miele
+ * Palette chiare: Catppuccin Latte, Pesca & Lavanda, Cielo & Miele
  */
 
 :root,
@@ -180,62 +180,62 @@
   --shadow-key: 0 1px 0 rgba(16, 18, 28, 0.45);
 }
 
-[data-palette='crema'] {
-  --bg: #faf7f0;
+[data-palette='latte'] {
+  --bg: #eff1f5;
   --surface-lowest: #ffffff;
-  --surface-low: #f4efe4;
-  --surface: #eee8da;
-  --surface-container: #eee8da;
-  --surface-high: #e7e0d0;
-  --surface-container-high: #e7e0d0;
-  --surface-highest: #dfd7c5;
-  --surface-container-highest: #dfd7c5;
+  --surface-low: #e6e9ef;
+  --surface: #dce0e8;
+  --surface-container: #dce0e8;
+  --surface-high: #ccd0da;
+  --surface-container-high: #ccd0da;
+  --surface-highest: #bcc0cc;
+  --surface-container-highest: #bcc0cc;
 
-  --primary: #3b693f;
+  --primary: #1e66f5;
   --on-primary: #ffffff;
-  --primary-container: #bcefb9;
-  --on-primary-container: #06210b;
+  --primary-container: #d6e4ff;
+  --on-primary-container: #0b2459;
 
-  --secondary: #755b2f;
+  --secondary: #fe640b;
   --on-secondary: #ffffff;
-  --secondary-container: #ffe0ae;
-  --on-secondary-container: #281900;
+  --secondary-container: #ffe0cc;
+  --on-secondary-container: #4a1c00;
 
-  --tertiary: #4e5f8f;
+  --tertiary: #8839ef;
   --on-tertiary: #ffffff;
-  --tertiary-container: #dbe2ff;
-  --on-tertiary-container: #0b1b47;
+  --tertiary-container: #ecd9ff;
+  --on-tertiary-container: #2c0d57;
 
-  --text: #1c1b18;
-  --text-muted: #5b574e;
-  --outline: #cac3b4;
-  --outline-strong: #878173;
-  --state-hover: rgba(28, 27, 24, 0.06);
-  --state-press: rgba(28, 27, 24, 0.11);
+  --text: #4c4f69;
+  --text-muted: #6c6f85;
+  --outline: #bcc0cc;
+  --outline-strong: #8c8fa1;
+  --state-hover: rgba(76, 79, 105, 0.06);
+  --state-press: rgba(76, 79, 105, 0.12);
 
-  --danger: #b3261e;
-  --danger-container: #f9dedc;
-  --on-danger-container: #410e0b;
+  --danger: #d20f39;
+  --danger-container: #fbd5de;
+  --on-danger-container: #5c0618;
 
   --tile-bg: #ffffff;
-  --tile-empty: #eee8da;
-  --tile-border: #d5cebe;
-  --tile-correct: #3d7d47;
-  --tile-correct-edge: #2f6337;
-  --tile-present: #d39623;
-  --tile-present-edge: #aa7615;
-  --tile-absent: #7c776e;
-  --tile-absent-edge: #625d56;
-  --tile-red: #c44a42;
+  --tile-empty: #e6e9ef;
+  --tile-border: #ccd0da;
+  --tile-correct: #40a02b;
+  --tile-correct-edge: #307a20;
+  --tile-present: #df8e1d;
+  --tile-present-edge: #b06e12;
+  --tile-absent: #7c7f93;
+  --tile-absent-edge: #626577;
+  --tile-red: #d20f39;
   --on-tile-colored: #ffffff;
 
-  --gold: #cf9218;
-  --gold-container: #ffebba;
-  --on-gold-container: #382400;
+  --gold: #df8e1d;
+  --gold-container: #fcedc9;
+  --on-gold-container: #4a2d00;
 
-  --shadow-fab: 0 4px 12px rgba(28, 27, 24, 0.14), 0 1px 3px rgba(28, 27, 24, 0.1);
-  --shadow-sheet: 0 12px 40px rgba(28, 27, 24, 0.22);
-  --shadow-key: 0 1px 0 rgba(28, 27, 24, 0.14);
+  --shadow-fab: 0 4px 12px rgba(76, 79, 105, 0.14), 0 1px 3px rgba(76, 79, 105, 0.1);
+  --shadow-sheet: 0 12px 40px rgba(76, 79, 105, 0.22);
+  --shadow-key: 0 1px 0 rgba(76, 79, 105, 0.14);
 }
 
 [data-palette='pesca'] {

@@ -80,7 +80,7 @@ export const App: React.FC = () => {
         nord: '#242933',
         macchiato: '#1E2030',
         frappe: '#292C3C',
-        crema: '#FAF7F0',
+        latte: '#EFF1F5',
         pesca: '#FFF8F6',
         cielo: '#F6FAFF',
       };
