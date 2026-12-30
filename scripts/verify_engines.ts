@@ -7,6 +7,7 @@ import { areAdjacent8, buildRandomSnakePuzzle, buildSnakePuzzle, matchSnakeTrace
 import { COMMON_4, COMMON_5, COMMON_6, COMMON_7 } from '../src/data/commonWords';
 import { LADDER_THEMES } from '../src/data/ladderThemes';
 import { SNAKE_THEMES } from '../src/data/snakeThemes';
+import { generateWeaverPuzzle, isOneLetterDiff } from '../src/utils/weaverEngine';
 
 console.log('1) Testing evaluateGuess & validateHardMode...');
 assert.deepEqual(evaluateGuess('MAMMA', 'AMARE'), ['present', 'present', 'absent', 'absent', 'present']);
@@ -18,12 +19,13 @@ assert.equal(validateHardMode('ATORE', ['AMORE'], [evaluateGuess('AMORE', 'ATORE
 console.log('   OK!');
 
 console.log('2) Testing Absurdle...');
+const ta0 = Date.now();
 const step1 = stepAbsurdle('SERIO', COMMON_5);
 assert.ok(step1.nextCandidates.length > 0 && step1.nextCandidates.length <= COMMON_5.length);
 assert.equal(step1.solved, false);
 const step2 = stepAbsurdle('PASTA', step1.nextCandidates);
 assert.ok(step2.nextCandidates.length > 0 && step2.nextCandidates.length <= step1.nextCandidates.length);
-console.log(`   OK! (${COMMON_5.length} -> ${step1.nextCandidates.length} -> ${step2.nextCandidates.length})`);
+console.log(`   OK! (${COMMON_5.length} -> ${step1.nextCandidates.length} -> ${step2.nextCandidates.length} in ${Date.now() - ta0}ms)`);
 
 console.log('3) Testing Nerdle (50 equations + rejections)...');
 for (let i = 0; i < 50; i++) {
@@ -69,7 +71,7 @@ console.log(`   OK! (20 waffles generated in ${waffleMs}ms)`);
 assert.ok(waffleMs < 2000, `Waffle too slow: ${waffleMs}ms`);
 
 console.log(`5) Testing Snake (${SNAKE_THEMES.length} themed + 25 random grids)...`);
-assert.ok(SNAKE_THEMES.length >= 60, `Expected >= 60 snake themes, got ${SNAKE_THEMES.length}`);
+assert.ok(SNAKE_THEMES.length >= 160, `Expected >= 160 snake themes, got ${SNAKE_THEMES.length}`);
 for (const theme of SNAKE_THEMES) {
   const p = buildSnakePuzzle(theme);
   const total = p.rows * p.cols;
@@ -102,7 +104,7 @@ for (let i = 0; i < 25; i++) {
 console.log('   OK!');
 
 console.log('6) Checking Ladder themes...');
-assert.ok(LADDER_THEMES.length >= 90, `Expected >= 90 ladder themes, got ${LADDER_THEMES.length}`);
+assert.ok(LADDER_THEMES.length >= 220, `Expected >= 220 ladder themes, got ${LADDER_THEMES.length}`);
 for (const lt of LADDER_THEMES) {
   assert.deepEqual(lt.words.map((w) => w.length), [4, 5, 6, 7, 8]);
 }
@@ -126,5 +128,21 @@ assert.equal(c2.greens + c2.yellows + c2.reds, 5);
 const c3 = count500('AMORE', 'AMORE');
 assert.deepEqual(c3, { greens: 5, yellows: 0, reds: 0 });
 console.log('   OK!');
+
+console.log('8) Testing Weaver (25 puzzles)...');
+const tw0 = Date.now();
+for (let i = 0; i < 25; i++) {
+  const p = generateWeaverPuzzle(COMMON_4);
+  assert.equal(p.start.length, 4);
+  assert.equal(p.goal.length, 4);
+  assert.notEqual(p.start, p.goal);
+  assert.ok(p.optimalPath.length >= 4 && p.optimalPath.length <= 6);
+  assert.equal(p.optimalPath[0], p.start);
+  assert.equal(p.optimalPath[p.optimalPath.length - 1], p.goal);
+  for (let j = 1; j < p.optimalPath.length; j++) {
+    assert.equal(isOneLetterDiff(p.optimalPath[j - 1], p.optimalPath[j]), true);
+  }
+}
+console.log(`   OK! (25 puzzles generated in ${Date.now() - tw0}ms)`);
 
 console.log('\nALL ENGINE TESTS PASSED 100%!');

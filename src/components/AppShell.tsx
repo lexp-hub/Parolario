@@ -2,7 +2,6 @@ import React from 'react';
 import {
   ArrowLeft,
   BarChart3,
-  Hash,
   HelpCircle,
   Home,
   Palette,
@@ -12,7 +11,7 @@ import {
   Type,
   Waves,
 } from 'lucide-react';
-import { GameId, PaletteId } from '../types/game';
+import { GameId, NavSection, PaletteId } from '../types/game';
 import { M3PaletteSwatch } from './M3Shapes';
 import { Modal } from './Modal';
 
@@ -39,19 +38,27 @@ export const PALETTE_OPTIONS: {
   bl: string;
   br: string;
 }[] = [
-  { id: 'notte', label: 'Cacao Notturno', sub: 'Predefinito · Scuro Pixel', top: '#235027', bl: '#5b4319', br: '#364676' },
+  { id: 'nord', label: 'Nord', sub: 'Predefinito · Blu nordico', top: '#88c0d0', bl: '#2e4b59', br: '#ebcb8b' },
+  { id: 'macchiato', label: 'Catppuccin Macchiato', sub: 'Scuro morbido', top: '#8aadf4', bl: '#2f4166', br: '#f5a97f' },
+  { id: 'frappe', label: 'Catppuccin Frappé', sub: 'Scuro pastello', top: '#ca9ee6', bl: '#2e4f4b', br: '#81c8be' },
   { id: 'crema', label: 'Sabbia & Salvia', sub: 'Chiaro caldo Pixel', top: '#3b693f', bl: '#bcefb9', br: '#ffe0ae' },
   { id: 'pesca', label: 'Pesca & Lavanda', sub: 'Morbido fiorito', top: '#93465a', bl: '#ffd9e1', br: '#ecddff' },
   { id: 'cielo', label: 'Cielo & Miele', sub: 'Fresco arioso', top: '#25618a', bl: '#cae6ff', br: '#ffdf9f' },
 ];
 
-const NAV_ITEMS: { id: GameId; label: string; icon: React.ReactNode }[] = [
-  { id: 'home', label: 'Home', icon: <Home size={20} /> },
-  { id: 'ladder', label: 'Scaletta', icon: <TrendingUp size={20} /> },
-  { id: 'snake', label: 'Serpente', icon: <Waves size={20} /> },
-  { id: 'classic', label: 'Classico', icon: <Type size={20} /> },
-  { id: 'word500', label: 'Parola500', icon: <Hash size={20} /> },
+const NAV_CATEGORIES: { section: NavSection; target: GameId; label: string; icon: React.ReactNode }[] = [
+  { section: 'home', target: 'home', label: 'Home', icon: <Home size={20} /> },
+  { section: 'parole', target: 'classic', label: 'Parole', icon: <Type size={20} /> },
+  { section: 'ladder', target: 'ladder', label: 'Scaletta', icon: <TrendingUp size={20} /> },
+  { section: 'snake', target: 'snake', label: 'Serpente', icon: <Waves size={20} /> },
 ];
+
+function getActiveSection(game: GameId): NavSection {
+  if (game === 'home') return 'home';
+  if (game === 'ladder') return 'ladder';
+  if (game === 'snake') return 'snake';
+  return 'parole';
+}
 
 export const AppShell: React.FC<AppShellProps> = ({
   currentGame,
@@ -67,10 +74,12 @@ export const AppShell: React.FC<AppShellProps> = ({
   onTogglePaletteSheet,
   children,
 }) => {
+  const activeSection = getActiveSection(currentGame);
+
   return (
     <div className="m3-layout">
-      {/* Desktop Navigation Rail */}
-      <aside className="m3-rail" aria-label="Navigazione principale">
+      {/* Desktop Navigation Rail — General Categories */}
+      <aside className="m3-rail" aria-label="Categorie principali">
         <button
           type="button"
           className="m3-fab"
@@ -82,13 +91,13 @@ export const AppShell: React.FC<AppShellProps> = ({
         </button>
 
         <nav className="m3-rail-nav">
-          {NAV_ITEMS.map((item) => (
+          {NAV_CATEGORIES.map((item) => (
             <button
-              key={item.id}
+              key={item.section}
               type="button"
-              className={`m3-nav-item ${currentGame === item.id ? 'active' : ''}`}
-              onClick={() => onNavigate(item.id)}
-              aria-current={currentGame === item.id ? 'page' : undefined}
+              className={`m3-nav-item ${activeSection === item.section ? 'active' : ''}`}
+              onClick={() => onNavigate(item.target)}
+              aria-current={activeSection === item.section ? 'page' : undefined}
             >
               <span className="m3-nav-pill">{item.icon}</span>
               <span>{item.label}</span>
@@ -179,15 +188,15 @@ export const AppShell: React.FC<AppShellProps> = ({
         <main className="m3-main">{children}</main>
       </div>
 
-      {/* Mobile Bottom Navigation Bar */}
-      <nav className="m3-bottom-nav" aria-label="Navigazione inferiore">
-        {NAV_ITEMS.map((item) => (
+      {/* Mobile Bottom Navigation Bar — General Categories */}
+      <nav className="m3-bottom-nav" aria-label="Categorie principali">
+        {NAV_CATEGORIES.map((item) => (
           <button
-            key={item.id}
+            key={item.section}
             type="button"
-            className={`m3-nav-item ${currentGame === item.id ? 'active' : ''}`}
-            onClick={() => onNavigate(item.id)}
-            aria-current={currentGame === item.id ? 'page' : undefined}
+            className={`m3-nav-item ${activeSection === item.section ? 'active' : ''}`}
+            onClick={() => onNavigate(item.target)}
+            aria-current={activeSection === item.section ? 'page' : undefined}
           >
             <span className="m3-nav-pill">{item.icon}</span>
             <span>{item.label}</span>
@@ -210,9 +219,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               key={p.id}
               type="button"
               className={`palette-option ${palette === p.id ? 'active' : ''}`}
-              onClick={() => {
-                onSelectPalette(p.id);
-              }}
+              onClick={() => onSelectPalette(p.id)}
             >
               <M3PaletteSwatch
                 top={p.top}

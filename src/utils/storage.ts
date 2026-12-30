@@ -1,10 +1,12 @@
 import { AllStats, GameId, GameStatEntry, UserSettings } from '../types/game';
 
-const SETTINGS_KEY = 'parolario_settings_v2';
+const SETTINGS_KEY = 'parolario_settings_v3';
 const STATS_KEY = 'parolario_stats_v1';
 
+const VALID_PALETTES = new Set(['nord', 'macchiato', 'frappe', 'crema', 'pesca', 'cielo']);
+
 export const DEFAULT_SETTINGS: UserSettings = {
-  palette: 'notte',
+  palette: 'nord',
   highContrast: false,
   hardMode: false,
   soundEnabled: true,
@@ -21,7 +23,9 @@ export function loadSettings(): UserSettings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return DEFAULT_SETTINGS;
-    return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw);
+    const palette = VALID_PALETTES.has(parsed.palette) ? parsed.palette : 'nord';
+    return { ...DEFAULT_SETTINGS, ...parsed, palette };
   } catch {
     return DEFAULT_SETTINGS;
   }

@@ -7,12 +7,13 @@ import { evaluateGuess, getKeyboardStates, pickUnique } from '../utils/wordleEng
 import { Keyboard } from '../components/Keyboard';
 import { playSoftError, playSoftSuccess, playSoftTap } from '../utils/sound';
 
-type VariantCount = 2 | 4 | 8;
+type VariantCount = 2 | 4 | 8 | 16;
 
 const VARIANT_META: Record<VariantCount, { label: string; maxGuesses: number }> = {
   2: { label: 'Dordle (2×)', maxGuesses: 7 },
   4: { label: 'Quordle (4×)', maxGuesses: 9 },
   8: { label: 'Octordle (8×)', maxGuesses: 13 },
+  16: { label: 'Sedecordle (16×)', maxGuesses: 21 },
 };
 
 interface Props {
@@ -134,7 +135,7 @@ export const MultiWordle: React.FC<Props> = ({ settings, onToast, onFinish, onCe
 
         <div className="game-controls">
           <div className="segmented">
-            {([2, 4, 8] as VariantCount[]).map((c) => (
+            {([2, 4, 8, 16] as VariantCount[]).map((c) => (
               <button
                 key={c}
                 type="button"

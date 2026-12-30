@@ -1,7 +1,8 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { ArrowRight, HelpCircle, Lightbulb, Sparkles } from 'lucide-react';
 import { LADDER_THEMES } from '../data/ladderThemes';
-import { isValidWord, normalizeItalian } from '../data/dictionary';
+import { COMMON_4, COMMON_5, COMMON_6, COMMON_7 } from '../data/commonWords';
+import { getValidWordsOfLength, isValidWord, normalizeItalian } from '../data/dictionary';
 import { LadderTheme, LetterState, UserSettings } from '../types/game';
 import { evaluateGuess, getKeyboardStates, pickUnique } from '../utils/wordleEngine';
 import { Keyboard } from '../components/Keyboard';
@@ -25,6 +26,23 @@ function pickNextTheme(completedIds: string[], excludeId?: string): LadderTheme 
   return pool[Math.floor(Math.random() * pool.length)] ?? LADDER_THEMES[0];
 }
 
+function buildEndlessLadder(): LadderTheme {
+  const w4 = COMMON_4[Math.floor(Math.random() * COMMON_4.length)];
+  const w5 = COMMON_5[Math.floor(Math.random() * COMMON_5.length)];
+  const w6 = COMMON_6[Math.floor(Math.random() * COMMON_6.length)];
+  const w7 = COMMON_7[Math.floor(Math.random() * COMMON_7.length)];
+  const pool8 = getValidWordsOfLength(8);
+  const w8 = pool8[Math.floor(Math.random() * pool8.length)];
+  return {
+    id: `infinito-${Date.now()}`,
+    title: 'Scalata Infinita',
+    emoji: '♾️',
+    hint: 'Parole casuali crescenti da 4 a 8 lettere',
+    aliases: [],
+    words: [w4, w5, w6, w7, w8],
+  };
+}
+
 export const LadderGame: React.FC<Props> = ({
   settings,
   completedIds,
@@ -32,6 +50,7 @@ export const LadderGame: React.FC<Props> = ({
   onToast,
   onCelebrate,
 }) => {
+  const [mode, setMode] = useState<'themed' | 'endless'>('themed');
   const [theme, setTheme] = useState<LadderTheme>(() => pickNextTheme(completedIds));
   const [rungIdx, setRungIdx] = useState(0); // 0..4 -> lengths 4..8
   const [rungResults, setRungResults] = useState<('pending' | 'solved' | 'missed')[]>(
@@ -70,8 +89,9 @@ export const LadderGame: React.FC<Props> = ({
 
   const kbStates = useMemo(() => getKeyboardStates(guesses, evals), [guesses, evals]);
 
-  const startNextTheme = () => {
-    const next = pickNextTheme(completedIds, theme.id);
+  const startNextTheme = (nextMode: 'themed' | 'endless' = mode) => {
+    const next = nextMode === 'themed' ? pickNextTheme(completedIds, theme.id) : buildEndlessLadder();
+    setMode(nextMode);
     setTheme(next);
     setRungIdx(0);
     setRungResults(Array(5).fill('pending'));
@@ -109,7 +129,9 @@ export const LadderGame: React.FC<Props> = ({
           playSoftSuccess(settings.soundEnabled);
           onCelebrate();
         }
-        onThemeComplete(theme.id, nextScore);
+        if (mode === 'themed') {
+          onThemeComplete(theme.id, nextScore);
+        }
       }
     },
     [rungResults, rungIdx, score, themeGuessed, settings.soundEnabled, onCelebrate, onThemeComplete, theme.id]
@@ -217,21 +239,37 @@ export const LadderGame: React.FC<Props> = ({
         </div>
 
         <div className="game-controls">
+          <div className="segmented">
+            <button
+              type="button"
+              className={`segmented-item ${mode === 'themed' ? 'active' : ''}`}
+              onClick={() => startNextTheme('themed')}
+            >
+              Temi ({LADDER_THEMES.length})
+            </button>
+            <button
+              type="button"
+              className={`segmented-item ${mode === 'endless' ? 'active' : ''}`}
+              onClick={() => startNextTheme('endless')}
+            >
+              Infinita
+            </button>
+          </div>
           <span className="chip chip-gold">
             <Sparkles size={13} /> {score} pt
           </span>
-          {!themeGuessed && !allDone && (
+          {mode === 'themed' && !themeGuessed && !allDone && (
             <button className="btn-pill btn-secondary btn-sm" onClick={() => setShowGuessModal(true)}>
               <HelpCircle size={14} /> Indovina il Tema
             </button>
           )}
-          {!showHint && !themeGuessed && !allDone && (
+          {mode === 'themed' && !showHint && !themeGuessed && !allDone && (
             <button className="btn-pill btn-surface btn-sm" onClick={() => setShowHint(true)}>
               <Lightbulb size={14} /> Indizio
             </button>
           )}
-          <button className="btn-pill btn-surface btn-sm" onClick={startNextTheme}>
-            <ArrowRight size={14} /> Nuovo Tema
+          <button className="btn-pill btn-surface btn-sm" onClick={() => startNextTheme(mode)}>
+            <ArrowRight size={14} /> Nuova
           </button>
         </div>
       </div>
@@ -240,13 +278,15 @@ export const LadderGame: React.FC<Props> = ({
       <div className="ladder-steps">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 4 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ fontSize: '1.35rem' }}>{themeGuessed || allDone ? theme.emoji : '🔒'}</span>
+            <span style={{ fontSize: '1.35rem' }}>{mode === 'endless' ? '♾️' : themeGuessed || allDone ? theme.emoji : '🔒'}</span>
             <div>
               <div style={{ fontWeight: 900, fontSize: '0.98rem' }}>
-                {themeGuessed || allDone ? theme.title : 'Tema Misterioso'}
+                {mode === 'endless' ? 'Scalata Infinita' : themeGuessed || allDone ? theme.title : 'Tema Misterioso'}
               </div>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                {themeGuessed
+                {mode === 'endless'
+                  ? 'Serie casuale infinita da 4 a 8 lettere'
+                  : themeGuessed
                   ? `Bonus Intuito: +${themeBonus} pt`
                   : showHint || allDone
                   ? theme.hint
@@ -285,7 +325,7 @@ export const LadderGame: React.FC<Props> = ({
           <p style={{ color: 'var(--text-muted)', margin: '8px 0 16px' }}>
             Parole scalate: <strong>{rungResults.filter((x) => x === 'solved').length}/5</strong> · Punteggio totale: <strong>{score} pt</strong>
           </p>
-          <button className="btn-pill btn-primary" onClick={startNextTheme}>
+          <button className="btn-pill btn-primary" onClick={() => startNextTheme(mode)}>
             Prossima Scaletta <ArrowRight size={16} />
           </button>
         </div>

@@ -250,8 +250,8 @@ def main():
 
         # Check ladder themes
         print(f"  LADDER themes: {len(ladder)}")
-        if len(ladder) < 90:
-            errors.append(f"Servono almeno 90 temi Scaletta, trovati {len(ladder)}")
+        if len(ladder) < 220:
+            errors.append(f"Servono almeno 220 temi Scaletta, trovati {len(ladder)}")
         for tid, wlist in ladder:
             expected = [4, 5, 6, 7, 8]
             for w, exp in zip(wlist, expected):
@@ -264,8 +264,8 @@ def main():
 
         # Check snake themes
         print(f"  SNAKE themes: {len(snakes)}")
-        if len(snakes) < 60:
-            errors.append(f"Servono almeno 60 temi Serpente, trovati {len(snakes)}")
+        if len(snakes) < 160:
+            errors.append(f"Servono almeno 160 temi Serpente, trovati {len(snakes)}")
         for tid, rows, cols, span, wlist in snakes:
             total = len(span) + sum(len(w) for w in wlist)
             target = rows * cols

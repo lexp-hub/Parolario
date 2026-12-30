@@ -1,19 +1,22 @@
 export type LetterState = 'correct' | 'present' | 'absent' | 'empty';
 
-export type GameId =
-  | 'home'
+export type NavSection = 'home' | 'parole' | 'ladder' | 'snake';
+
+export type ParoleFlavorId =
   | 'classic'
   | 'word500'
   | 'multi'
   | 'absurdle'
   | 'fibble'
   | 'antiwordle'
+  | 'weaver'
+  | 'speed'
   | 'waffle'
-  | 'nerdle'
-  | 'ladder'
-  | 'snake';
+  | 'nerdle';
 
-export type PaletteId = 'crema' | 'pesca' | 'cielo' | 'notte';
+export type GameId = 'home' | 'ladder' | 'snake' | ParoleFlavorId;
+
+export type PaletteId = 'nord' | 'macchiato' | 'frappe' | 'crema' | 'pesca' | 'cielo';
 
 export interface UserSettings {
   palette: PaletteId;

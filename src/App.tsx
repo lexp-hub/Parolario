@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Eye, RotateCcw, Volume2, VolumeX } from 'lucide-react';
-import { AllStats, GameId, PaletteId, UserSettings } from './types/game';
+import { AllStats, GameId, PaletteId, ParoleFlavorId, UserSettings } from './types/game';
 import {
   loadSettings,
   loadStats,
@@ -11,6 +11,7 @@ import {
 } from './utils/storage';
 import { AppShell } from './components/AppShell';
 import { HomeHub } from './components/HomeHub';
+import { ParoleFlavorBar } from './components/ParoleFlavorBar';
 import { Modal } from './components/Modal';
 import { M3Switch } from './components/M3Shapes';
 import { ToastItem, ToastStack } from './components/Toast';
@@ -22,6 +23,8 @@ import { MultiWordle } from './games/MultiWordle';
 import { AbsurdleGame } from './games/AbsurdleGame';
 import { FibbleGame } from './games/FibbleGame';
 import { AntiwordleGame } from './games/AntiwordleGame';
+import { WeaverGame } from './games/WeaverGame';
+import { SpeedWordleGame } from './games/SpeedWordleGame';
 import { WaffleGame } from './games/WaffleGame';
 import { NerdleGame } from './games/NerdleGame';
 import { LadderGame } from './games/LadderGame';
@@ -30,12 +33,14 @@ import { LADDER_THEMES } from './data/ladderThemes';
 import { SNAKE_THEMES } from './data/snakeThemes';
 
 const GAME_LABELS: Record<Exclude<GameId, 'home'>, string> = {
-  classic: 'Parola Classica',
+  classic: 'Classico',
   word500: 'Parola500',
   multi: 'Multi-Parola',
   absurdle: 'Assurdle',
   fibble: 'Bugiardle',
   antiwordle: 'Contrario',
+  weaver: 'Catena',
+  speed: 'Lampo',
   waffle: 'Cialda',
   nerdle: 'Calcolando',
   ladder: 'Scaletta Misteriosa',
@@ -43,6 +48,10 @@ const GAME_LABELS: Record<Exclude<GameId, 'home'>, string> = {
 };
 
 const ALL_GAME_IDS = Object.keys(GAME_LABELS) as Exclude<GameId, 'home'>[];
+
+function isParoleFlavor(game: GameId): game is ParoleFlavorId {
+  return game !== 'home' && game !== 'ladder' && game !== 'snake';
+}
 
 export const App: React.FC = () => {
   const [currentGame, setCurrentGame] = useState<GameId>('home');
@@ -68,10 +77,12 @@ export const App: React.FC = () => {
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
       const colors: Record<PaletteId, string> = {
+        nord: '#242933',
+        macchiato: '#1E2030',
+        frappe: '#292C3C',
         crema: '#FAF7F0',
         pesca: '#FFF8F6',
         cielo: '#F6FAFF',
-        notte: '#141310',
       };
       metaTheme.setAttribute('content', colors[settings.palette]);
     }
@@ -109,7 +120,12 @@ export const App: React.FC = () => {
   }, [currentGame, pushToast]);
 
   const helpInfo = HELP_CONTENT[currentGame];
-  const pageTitle = currentGame === 'home' ? 'Parolario' : GAME_LABELS[currentGame];
+  const pageTitle =
+    currentGame === 'home'
+      ? 'Parolario'
+      : isParoleFlavor(currentGame)
+      ? `Parole · ${GAME_LABELS[currentGame]}`
+      : GAME_LABELS[currentGame];
 
   return (
     <AppShell
@@ -129,6 +145,10 @@ export const App: React.FC = () => {
       <Confetti active={celebrating} />
 
       {currentGame === 'home' && <HomeHub stats={stats} onSelectGame={setCurrentGame} />}
+
+      {isParoleFlavor(currentGame) && (
+        <ParoleFlavorBar active={currentGame} onSelect={(id) => setCurrentGame(id)} />
+      )}
 
       {currentGame === 'classic' && (
         <ClassicWordle
@@ -181,6 +201,24 @@ export const App: React.FC = () => {
           settings={settings}
           onToast={pushToast}
           onFinish={(won, score) => handleFinish('antiwordle', won, score)}
+          onCelebrate={triggerCelebrate}
+        />
+      )}
+
+      {currentGame === 'weaver' && (
+        <WeaverGame
+          settings={settings}
+          onToast={pushToast}
+          onFinish={(won, score) => handleFinish('weaver', won, score)}
+          onCelebrate={triggerCelebrate}
+        />
+      )}
+
+      {currentGame === 'speed' && (
+        <SpeedWordleGame
+          settings={settings}
+          onToast={pushToast}
+          onFinish={(won, score) => handleFinish('speed', won, score)}
           onCelebrate={triggerCelebrate}
         />
       )}
@@ -290,7 +328,7 @@ export const App: React.FC = () => {
         </div>
       </Modal>
 
-      {/* Settings Bottom Sheet (authentic M3 switches!) */}
+      {/* Settings Bottom Sheet */}
       <Modal open={settingsOpen} title="Impostazioni" onClose={() => setSettingsOpen(false)}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div

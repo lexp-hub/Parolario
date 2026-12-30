@@ -11,8 +11,8 @@ export const HELP_CONTENT: Record<GameId, HelpInfo> = {
     title: 'Benvenuto in Parolario',
     summary: 'Una raccolta morbida e infinita di giochi linguistici in italiano, ispirata a Wordle e alle sue varianti più amate.',
     rules: [
-      'Scegli una delle due modalità originali in evidenza: Scaletta Misteriosa (90 temi da 4 a 8 lettere) o Serpente di Lettere (60 temi su griglia + libero infinito).',
-      'Esplora tutte le spezie di Wordle: Classico, Multi-Parola (2×/4×/8×), Assurdle, Bugiardle, Contrario, Cialda e Calcolando.',
+      'Scegli una delle due modalità principali: Scaletta Misteriosa (228 temi + infinita) o Serpente di Lettere (176 temi + libero infinito).',
+      'Apri la categoria Parole dalla barra laterale per passare tra tutti i 10 flavor italiani di Wordle (Classico, Parola500, Multi-Parola fino a 16×, Assurdle, Bugiardle, Contrario, Catena, Lampo, Cialda e Calcolando).',
       'Puoi cambiare palette Material You dai cerchietti in alto e attivare l’alto contrasto nelle Impostazioni.',
     ],
   },
@@ -43,6 +43,7 @@ export const HELP_CONTENT: Record<GameId, HelpInfo> = {
       'Dordle: 2 parole in 7 tentativi.',
       'Quordle: 4 parole in 9 tentativi.',
       'Octordle: 8 parole in 13 tentativi.',
+      'Sedecordle: 16 parole in 21 tentativi.',
       'La tastiera si divide in quadranti colorati per mostrarti lo stato di ciascuna lettera su tutte le griglie.',
     ],
   },
@@ -74,6 +75,24 @@ export const HELP_CONTENT: Record<GameId, HelpInfo> = {
       'Più turni riesci a sopravvivere, migliore è il tuo punteggio.',
     ],
   },
+  weaver: {
+    title: 'Catena (Weaver)',
+    summary: 'Collega la parola di partenza a quella finale cambiando esattamente una sola lettera alla volta.',
+    rules: [
+      'Ogni passaggio deve essere una parola italiana valida di 4 lettere.',
+      'Le lettere verdi coincidono già con la parola traguardo.',
+      'Ogni puzzle è garantito risolvibile in 3–5 passi; usa Indizio se resti bloccato!',
+    ],
+  },
+  speed: {
+    title: 'Lampo (Wordle a Tempo)',
+    summary: 'Sfida veloce contro il cronometro: quante parole da 5 lettere trovi prima che scada il tempo?',
+    rules: [
+      'Inizi con 90 secondi sul cronometro.',
+      'Ogni parola trovata regala +20 secondi e punti bonus per i tentativi risparmiati.',
+      'Puoi saltare una parola difficile pagando una penalità di 5 secondi.',
+    ],
+  },
   waffle: {
     title: 'Cialda (Waffle)',
     summary: 'Sei parole italiane incrociate in una griglia 5×5 a forma di cialda, ma le lettere sono mescolate.',
@@ -99,7 +118,7 @@ export const HELP_CONTENT: Record<GameId, HelpInfo> = {
       'Risolvi ogni gradino (4 → 5 → 6 → 7 → 8 lettere) come un piccolo Wordle da 6 tentativi.',
       'In qualsiasi momento puoi premere "Indovina il Tema" (scelta multipla oppure scrittura libera).',
       'Prima indovini il tema, più alto sarà il Bonus Intuito!',
-      'Modalità infinita con 90 temi italiani curati.',
+      'Modalità infinita con 228 temi italiani curati più generatore casuale illimitato.',
     ],
   },
   snake: {

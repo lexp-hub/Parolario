@@ -161,7 +161,7 @@ export const Word500Game: React.FC<Props> = ({ settings, onToast, onFinish, onCe
       <div className="game-header">
         <div className="game-header-title">
           <h1>Parola500</h1>
-          <span className="chip chip-primary">Mastermind</span>
+          <span className="chip chip-primary">Deduzione 500</span>
         </div>
 
         <div className="game-controls">
