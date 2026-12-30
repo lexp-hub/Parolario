@@ -131,7 +131,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       <div className="m3-content">
         <header className="m3-topbar">
           <div className="m3-topbar-left">
-            {currentGame !== 'home' && (
+            {currentGame !== 'home' ? (
               <button
                 type="button"
                 className="m3-icon-btn"
@@ -140,6 +140,16 @@ export const AppShell: React.FC<AppShellProps> = ({
                 title="Home"
               >
                 <ArrowLeft size={22} />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onNavigate('home')}
+                aria-label="Parolario Home"
+                title="Parolario"
+                style={{ display: 'grid', placeItems: 'center', width: 38, height: 38, flexShrink: 0 }}
+              >
+                <img src="/logo.svg" alt="" width={36} height={36} style={{ display: 'block', borderRadius: 10 }} />
               </button>
             )}
             <span className="m3-topbar-title">{pageTitle}</span>
