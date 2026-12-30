@@ -147,9 +147,25 @@ export const AppShell: React.FC<AppShellProps> = ({
                 onClick={() => onNavigate('home')}
                 aria-label="Parolario Home"
                 title="Parolario"
-                style={{ display: 'grid', placeItems: 'center', width: 38, height: 38, flexShrink: 0 }}
+                style={{ display: 'grid', placeItems: 'center', width: 38, height: 38, flexShrink: 0, color: 'var(--text)' }}
               >
-                <img src="/logo.svg" alt="" width={36} height={36} style={{ display: 'block', borderRadius: 10 }} />
+                <svg viewBox="0 0 128 128" width={34} height={34} fill="none" aria-hidden="true">
+                  <path
+                    d="M28 94 V58 C28 37 44 22 64 22 C84 22 100 37 100 58 V94 C100 103 76 103 76 94 C76 103 52 103 52 94 C52 103 28 103 28 94 Z"
+                    stroke="currentColor"
+                    strokeWidth="7.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="50" cy="56" r="5.5" fill="currentColor" />
+                  <circle cx="78" cy="56" r="5.5" fill="currentColor" />
+                  <path
+                    d="M55 69 Q64 76 73 69"
+                    stroke="currentColor"
+                    strokeWidth="6.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
               </button>
             )}
             <span className="m3-topbar-title">{pageTitle}</span>
