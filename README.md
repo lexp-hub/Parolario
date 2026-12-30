@@ -5,6 +5,8 @@
     <strong>Italian Linguistic Game Suite — 12 Games: 10 Wordle Flavors, 228 Word Ladders &amp; 176 Letter Snakes with Android Material You (M3 Expressive) UI</strong>
   </p>
   <p align="center">
+    <a href="https://lexp-hub.github.io/Parolario/">Live App ↗</a>
+    &nbsp;·&nbsp;
     <a href="#game-modes">Game Modes</a>
     &nbsp;·&nbsp;
     <a href="#highlights">Highlights</a>
