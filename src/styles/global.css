@@ -111,7 +111,7 @@ button:disabled {
   padding: 4px 0;
   color: var(--text-muted);
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 500;
   transition: color 0.18s ease;
 }
 
@@ -134,7 +134,7 @@ button:disabled {
 
 .m3-nav-item.active {
   color: var(--text);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .m3-nav-item.active .m3-nav-pill {
@@ -206,7 +206,7 @@ button:disabled {
 .m3-topbar-title {
   font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
   font-size: 1.42rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1;
 }
@@ -308,7 +308,7 @@ button:disabled {
   height: 44px;
   padding: 0 22px;
   border-radius: 9999px;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.9rem;
   transition: border-radius 0.18s cubic-bezier(0.2, 0.9, 0.2, 1), transform 0.12s ease, filter 0.16s ease, background-color 0.16s ease;
 }
@@ -380,7 +380,7 @@ button:disabled {
   padding: 0 14px;
   border-radius: 9999px;
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--text-muted);
   display: inline-flex;
   align-items: center;
@@ -396,7 +396,7 @@ button:disabled {
 .segmented-item.active {
   background: var(--secondary-container);
   color: var(--on-secondary-container);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* M3 Chips (zero border!) */
@@ -407,7 +407,7 @@ button:disabled {
   padding: 5px 12px;
   border-radius: 9999px;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 500;
   background: var(--surface-high);
   color: var(--text);
 }
@@ -556,7 +556,7 @@ button:disabled {
 .widget-hero-title {
   font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
   font-size: clamp(1.85rem, 4vw, 2.5rem);
-  font-weight: 800;
+  font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.025em;
 }
@@ -589,7 +589,7 @@ button:disabled {
 .stat-widget-num {
   font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
   font-size: 1.55rem;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--primary);
   line-height: 1;
 }
@@ -597,7 +597,7 @@ button:disabled {
 .stat-widget-label {
   font-size: 0.72rem;
   color: var(--text-muted);
-  font-weight: 700;
+  font-weight: 500;
   margin-top: 5px;
 }
 
@@ -611,7 +611,7 @@ button:disabled {
 
 .section-heading h2 {
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .featured-grid {
@@ -679,7 +679,7 @@ button:disabled {
 
 .game-card h3 {
   font-size: 1.06rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .game-card p {
@@ -723,7 +723,7 @@ button:disabled {
   gap: 6px;
   white-space: nowrap;
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--text-muted);
   transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
 }
@@ -740,7 +740,7 @@ button:disabled {
 .flavor-chip.active {
   background: var(--primary-container);
   color: var(--on-primary-container);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* ===================================================
@@ -772,7 +772,7 @@ button:disabled {
 
 .game-header-title h1 {
   font-size: clamp(1.3rem, 3vw, 1.55rem);
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .game-controls {
@@ -821,7 +821,7 @@ button:disabled {
   display: grid;
   place-items: center;
   font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
-  font-weight: 800;
+  font-weight: 600;
   font-size: calc(var(--tile-size, 52px) * 0.48);
   color: var(--text);
   user-select: none;
@@ -879,7 +879,7 @@ button:disabled {
   height: 20px;
   border-radius: 9999px;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   display: grid;
   place-items: center;
 }
@@ -927,7 +927,7 @@ button:disabled {
   display: grid;
   place-items: center;
   font-family: 'JetBrains Mono', monospace;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.78rem;
   color: #fff;
 }
@@ -1002,7 +1002,7 @@ button:disabled {
   background: var(--surface-lowest);
   box-shadow: var(--shadow-key);
   font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 1.05rem;
   color: var(--text);
   display: grid;
@@ -1116,7 +1116,7 @@ button:disabled {
   justify-content: space-between;
   align-items: center;
   font-size: 0.74rem;
-  font-weight: 700;
+  font-weight: 500;
   opacity: 0.85;
   margin-bottom: 6px;
   padding: 0 4px;
@@ -1132,7 +1132,7 @@ button:disabled {
   display: grid;
   place-items: center;
   font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.78rem;
 }
 
@@ -1158,7 +1158,7 @@ button:disabled {
 .waffle-tile {
   border-radius: 18px;
   font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(1.35rem, 4vw, 1.85rem);
   display: grid;
   place-items: center;
@@ -1218,7 +1218,7 @@ button:disabled {
   display: grid;
   place-items: center;
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--primary);
   flex-shrink: 0;
 }
@@ -1233,7 +1233,7 @@ button:disabled {
   display: grid;
   place-items: center;
   font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.85rem;
 }
 
@@ -1276,7 +1276,7 @@ button:disabled {
   display: grid;
   place-items: center;
   font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(1.1rem, 3.6vw, 1.45rem);
   background: transparent;
   color: var(--text);
@@ -1305,7 +1305,7 @@ button:disabled {
   align-items: center;
   justify-content: center;
   font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
-  font-weight: 800;
+  font-weight: 500;
   font-size: 1.35rem;
   letter-spacing: 0.14em;
   color: var(--primary);
@@ -1395,7 +1395,7 @@ button:disabled {
   margin-bottom: 14px;
 }
 
-.modal-header h2 { font-size: 1.32rem; font-weight: 700; }
+.modal-header h2 { font-size: 1.32rem; font-weight: 500; }
 
 .toast-stack {
   position: fixed;
@@ -1416,7 +1416,7 @@ button:disabled {
   padding: 11px 20px;
   border-radius: 14px;
   font-size: 0.88rem;
-  font-weight: 600;
+  font-weight: 500;
   box-shadow: var(--shadow-fab);
   animation: toastIn 0.2s ease;
 }
@@ -1430,7 +1430,7 @@ button:disabled {
   background: var(--surface-lowest);
   color: var(--text);
   font-size: 0.98rem;
-  font-weight: 600;
+  font-weight: 500;
   outline: none;
   transition: border-color 0.18s ease;
 }

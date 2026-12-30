@@ -204,7 +204,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ stats, onSelectGame }) => {
               {LADDER_THEMES.length} Temi + Infinita
             </span>
           </div>
-          <h3 style={{ fontSize: '1.38rem', fontWeight: 800, marginTop: 4 }}>Scaletta Misteriosa</h3>
+          <h3 style={{ fontSize: '1.38rem', fontWeight: 500, marginTop: 4 }}>Scaletta Misteriosa</h3>
           <p style={{ margin: 0, fontSize: '0.9rem', opacity: 0.82, lineHeight: 1.45 }}>
             Parti da 4 lettere e sali fino a 8 scoprendo il tema segreto — oppure passa alla Scalata Infinita casuale.
           </p>
@@ -213,7 +213,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ stats, onSelectGame }) => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: 4,
-              fontWeight: 700,
+              fontWeight: 500,
               fontSize: '0.88rem',
               marginTop: 4,
             }}
@@ -231,7 +231,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ stats, onSelectGame }) => {
               {SNAKE_THEMES.length} Temi + Libero
             </span>
           </div>
-          <h3 style={{ fontSize: '1.38rem', fontWeight: 800, marginTop: 4 }}>Serpente di Lettere</h3>
+          <h3 style={{ fontSize: '1.38rem', fontWeight: 500, marginTop: 4 }}>Serpente di Lettere</h3>
           <p style={{ margin: 0, fontSize: '0.9rem', opacity: 0.82, lineHeight: 1.45 }}>
             Collega lettere adiacenti in 8 direzioni per trovare le parole del tema e la Parola Regina dorata.
           </p>
@@ -240,7 +240,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ stats, onSelectGame }) => {
               display: 'inline-flex',
               alignItems: 'center',
               gap: 4,
-              fontWeight: 700,
+              fontWeight: 500,
               fontSize: '0.88rem',
               marginTop: 4,
             }}

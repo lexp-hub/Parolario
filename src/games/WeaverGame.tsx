@@ -187,7 +187,7 @@ export const WeaverGame: React.FC<Props> = ({ settings, onToast, onFinish, onCel
         {/* Goal word */}
         {status === 'playing' && (
           <>
-            <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.08em' }}>
+            <span style={{ fontSize: '0.74rem', fontWeight: 500, color: 'var(--text-muted)', letterSpacing: '0.08em' }}>
               TRAGUARDO
             </span>
             <div className="board-row">

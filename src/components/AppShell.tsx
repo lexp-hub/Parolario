@@ -254,7 +254,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 active={palette === p.id}
               />
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{p.label}</div>
+                <div style={{ fontWeight: 500, fontSize: '0.9rem' }}>{p.label}</div>
                 <div style={{ fontSize: '0.75rem', opacity: 0.78 }}>{p.sub}</div>
               </div>
             </button>

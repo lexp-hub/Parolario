@@ -425,7 +425,7 @@ export const SnakeGame: React.FC<Props> = ({
             <span className="chip chip-primary" style={{ marginBottom: 8 }}>
               {puzzle.isFreeMode ? 'Modalità Infinita' : `Tema · ${completedIds.length}/${SNAKE_THEMES.length}`}
             </span>
-            <h2 style={{ fontSize: '1.35rem', fontWeight: 900 }}>{puzzle.title}</h2>
+            <h2 style={{ fontSize: '1.35rem', fontWeight: 500 }}>{puzzle.title}</h2>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: '6px 0 0' }}>{puzzle.clue}</p>
           </div>
 

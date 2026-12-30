@@ -177,7 +177,7 @@ export const SpeedWordleGame: React.FC<Props> = ({ settings, onToast, onFinish, 
 
       {phase === 'ready' && (
         <div className="m3-card" style={{ maxWidth: 440, textAlign: 'center', padding: 28 }}>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 800 }}>Sfida a Tempo</h2>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 500 }}>Sfida a Tempo</h2>
           <p style={{ color: 'var(--text-muted)', margin: '10px 0 20px', lineHeight: 1.48 }}>
             Parti con <strong>{INITIAL_SECONDS} secondi</strong>. Ogni parola di 5 lettere indovinata ti regala{' '}
             <strong>+{BONUS_SECONDS} secondi</strong>. Quante riesci a trovarne?

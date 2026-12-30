@@ -280,7 +280,7 @@ export const LadderGame: React.FC<Props> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <span style={{ fontSize: '1.35rem' }}>{mode === 'endless' ? '♾️' : themeGuessed || allDone ? theme.emoji : '🔒'}</span>
             <div>
-              <div style={{ fontWeight: 900, fontSize: '0.98rem' }}>
+              <div style={{ fontWeight: 500, fontSize: '0.98rem' }}>
                 {mode === 'endless' ? 'Scalata Infinita' : themeGuessed || allDone ? theme.title : 'Tema Misterioso'}
               </div>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
@@ -321,7 +321,7 @@ export const LadderGame: React.FC<Props> = ({
       {allDone ? (
         <div className="m3-card" style={{ maxWidth: 460, width: '100%', textAlign: 'center' }}>
           <div style={{ fontSize: '2.4rem', marginBottom: 6 }}>{theme.emoji}</div>
-          <h2 style={{ fontWeight: 900, fontSize: '1.4rem' }}>{theme.title}</h2>
+          <h2 style={{ fontWeight: 500, fontSize: '1.4rem' }}>{theme.title}</h2>
           <p style={{ color: 'var(--text-muted)', margin: '8px 0 16px' }}>
             Parole scalate: <strong>{rungResults.filter((x) => x === 'solved').length}/5</strong> · Punteggio totale: <strong>{score} pt</strong>
           </p>

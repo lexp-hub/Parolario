@@ -318,8 +318,8 @@ export const App: React.FC = () => {
                   background: 'var(--surface)',
                 }}
               >
-                <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>{GAME_LABELS[gid]}</span>
-                <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+                <span style={{ fontWeight: 500, fontSize: '0.9rem' }}>{GAME_LABELS[gid]}</span>
+                <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 400 }}>
                   {st ? `${st.won}/${st.played} vinte · serie ${st.maxStreak}` : 'Nessuna partita'}
                 </span>
               </div>
@@ -342,7 +342,7 @@ export const App: React.FC = () => {
             }}
           >
             <div>
-              <div style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 7 }}>
+              <div style={{ fontWeight: 500, display: 'flex', alignItems: 'center', gap: 7 }}>
                 <Eye size={17} /> Alto Contrasto
               </div>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
@@ -367,7 +367,7 @@ export const App: React.FC = () => {
             }}
           >
             <div>
-              <div style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 7 }}>
+              <div style={{ fontWeight: 500, display: 'flex', alignItems: 'center', gap: 7 }}>
                 {settings.soundEnabled ? <Volume2 size={17} /> : <VolumeX size={17} />} Suoni morbidi
               </div>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
@@ -392,7 +392,7 @@ export const App: React.FC = () => {
             }}
           >
             <div>
-              <div style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 7 }}>
+              <div style={{ fontWeight: 500, display: 'flex', alignItems: 'center', gap: 7 }}>
                 <RotateCcw size={17} /> Azzera statistiche
               </div>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>

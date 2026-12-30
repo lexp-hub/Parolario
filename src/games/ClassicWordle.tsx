@@ -221,7 +221,7 @@ export const ClassicWordle: React.FC<GameProps> = ({
               padding: '4px 6px 4px 14px',
               borderRadius: 9999,
               fontSize: '0.82rem',
-              fontWeight: 700,
+              fontWeight: 500,
             }}
             title="Modalità difficile: devi riusare tutti gli indizi trovati"
           >
